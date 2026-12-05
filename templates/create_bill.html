@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Bill - SmartBill</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>SmartBill</h2>
+
+        <a href="{{ url_for('home') }}">Dashboard</a>
+        <a href="#">Customers</a>
+        <a href="#">Products</a>
+        <a href="{{ url_for('create_bill') }}">Create Bill</a>
+        <a href="#">Bill History</a>
+        <a href="#">Settings</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Create New Bill</h1>
+        <p>Enter customer and product details.</p>
+
+        <div class="bill-section">
+
+            <h2>Customer Details</h2>
+
+            <label>Customer Name</label>
+            <input type="text" id="customer" placeholder="Enter customer name">
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number">
+
+            <label>Bill Date</label>
+            <input type="date" id="billDate">
+
+        </div>
+
+        <div class="bill-section">
+
+            <h2>Product Details</h2>
+
+            <table id="productTable">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price (₹)</th>
+                        <th>GST %</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productRows"></tbody>
+
+            </table>
+
+            <button type="button" onclick="addProduct()">
+                + Add Product
+            </button>
+
+        </div>
+
+        <div class="bill-section">
+
+            <h2>GST Details</h2>
+
+            <label>GST Option</label>
+
+            <select id="gstOption" onchange="calculateBill()">
+                <option value="no">Without GST</option>
+                <option value="yes">With GST</option>
+            </select>
+
+        </div>
+
+        <div class="bill-section">
+
+            <h2>Bill Summary</h2>
+
+            <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+
+            <p>GST: ₹<span id="gstAmount">0.00</span></p>
+
+            <h2>Grand Total: ₹<span id="grandTotal">0.00</span></h2>
+
+            <button onclick="generateBill()">
+                GENERATE BILL
+            </button>
+
+        </div>
+
+        <div class="bill-section" id="invoicePreview" style="display: none;">
+
+            <h2>Invoice Preview</h2>
+
+            <p>Customer: <span id="previewCustomer"></span></p>
+            <p>Phone: <span id="previewPhone"></span></p>
+            <p>Date: <span id="previewDate"></span></p>
+
+            <h3>Products</h3>
+
+            <div id="previewProducts"></div>
+
+            <h3>Subtotal: ₹<span id="previewSubtotal"></span></h3>
+
+            <h3>GST: ₹<span id="previewGST"></span></h3>
+
+            <h2>Grand Total: ₹<span id="previewTotal"></span></h2>
+
+            <button onclick="window.print()">
+                Print Invoice
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

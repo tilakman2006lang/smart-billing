@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Bill Manager</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>SmartBill</h2>
+
+        <a href="{{ url_for('home') }}">Dashboard</a>
+        <a href="#">Customers</a>
+        <a href="#">Products</a>
+        <a href="{{ url_for('create_bill') }}">Create Bill</a>
+        <a href="#">Bill History</a>
+        <a href="#">Settings</a>
+    </div>
+
+    <div class="main">
+
+        <h1>Dashboard</h1>
+        <p>Welcome to Smart Bill Manager.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Bills</h3>
+                <h2>25</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Customers</h3>
+                <h2>18</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Sales</h3>
+                <h2>₹15,000</h2>
+            </div>
+
+        </div>
+
+        <a class="primary-link" href="{{ url_for('create_bill') }}">
+            Create New Bill
+        </a>
+
+        <h2>Recent Bills</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Bill No.</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>101</td>
+                    <td>Rahul</td>
+                    <td>₹500</td>
+                    <td>05-12-2026</td>
+                </tr>
+
+                <tr>
+                    <td>102</td>
+                    <td>Amit</td>
+                    <td>₹750</td>
+                    <td>05-12-2026</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>
